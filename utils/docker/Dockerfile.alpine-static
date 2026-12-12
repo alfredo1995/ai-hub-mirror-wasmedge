@@ -8,7 +8,7 @@ ARG ALPINE_VERSION=3.23
 # ----------------------------------------------------
 # STAGE 1: Import Pre-Built LLD Libraries
 # ----------------------------------------------------
-FROM wasmedge/wasmedge:alpine-base-3.23@sha256:0baab063733084962fcf688900c819ed578227d3772e946cf89439535b98c281 AS lld-artifact
+FROM wasmedge/wasmedge:alpine-base-3.23@sha256:a982a77d8794d15b213f23ea2c85165d7c21888a53ddb5b96796c833173ab876 AS lld-artifact
 
 # ----------------------------------------------------
 # STAGE 2: Main WasmEdge Build
