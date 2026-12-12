@@ -1,314 +1,96 @@
-# AI HUB
+<div align="right">
 
-> **Espelhamento do wasmedge (WasmEdge/WasmEdge)**
+  [中文](README-zh.md) | [正體中文](README-zh-TW.md) | [日本語で読む](README-ja.md)
 
-O repositório principal do AI HUB contendo a interface web (Next.js/React), API própria, autenticação, orquestração e camada de controle.
+</div>
 
----
+<div align="center">
 
-## 🎯 Responsabilidade
+![WasmEdge Logo](/docs/wasmedge-runtime-logo.png)
 
-- **Interface Web**: Aplicação Next.js com React, Tailwind CSS, tema escuro, layout responsivo
-- **API Própria**: Endpoints REST para health, status, modelos, chat/completions, embeddings, agentes, ferramentas, providers, plugins, skills, MCP
-- **Autenticação & Sessões**: Gerenciamento de usuários, sessões de chat, histórico persistente
-- **Orquestração**: Roteamento entre camada de controle e camada computacional
-- **Dashboard**: System status, configurações, gerenciamento de agents/models/providers/tools/plugins/skills/MCP/hooks/rules
+<a href="https://trendshift.io/repositories/2481" target="_blank"><img src="https://trendshift.io/api/badge/repositories/2481" alt="WasmEdge%2FWasmEdge | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
 
----
+WasmEdge is a lightweight, high-performance, and extensible WebAssembly runtime. It is [the fastest Wasm VM](https://ieeexplore.ieee.org/document/9214403). WasmEdge is an official sandbox project hosted by the [CNCF](https://www.cncf.io/). Its [use cases](https://wasmedge.org/docs/start/usage/use-cases/) include microservices on the edge cloud, serverless SaaS APIs, embedded functions, smart contracts, and smart devices.
 
-## 🏗️ Arquitetura
+[![build](https://github.com/WasmEdge/WasmEdge/actions/workflows/build.yml/badge.svg)](https://github.com/WasmEdge/WasmEdge/actions/workflows/build.yml?query=event%3Apush++branch%3Amaster)
+[![codecov](https://codecov.io/gh/WasmEdge/WasmEdge/branch/master/graph/badge.svg)](https://codecov.io/gh/WasmEdge/WasmEdge)
+[![CodeQL](https://github.com/WasmEdge/WasmEdge/actions/workflows/codeql-analysis.yml/badge.svg)](https://github.com/WasmEdge/WasmEdge/actions/workflows/codeql-analysis.yml?query=event%3Apush++branch%3Amaster)
+[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2FWasmEdge%2FWasmEdge.svg?type=shield)](https://app.fossa.com/projects/git%2Bgithub.com%2FWasmEdge%2FWasmEdge?ref=badge_shield)
+[![CII Best Practices](https://bestpractices.coreinfrastructure.org/projects/5059/badge)](https://bestpractices.coreinfrastructure.org/projects/5059)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/WasmEdge/WasmEdge/badge)](https://scorecard.dev/viewer/?uri=github.com/WasmEdge/WasmEdge)
 
-```
-ai-hub-mirror-wasmedge/
-├── apps/
-│   ├── web/                 # Next.js 14+ App Router
-│   │   ├── src/
-│   │   │   ├── app/         # App Router pages
-│   │   │   ├── components/  # React components
-│   │   │   ├── lib/         # Utilities, hooks, contexts
-│   │   │   ├── styles/      # Tailwind, global styles
-│   │   │   └── types/       # TypeScript types
-│   │   ├── public/          # Static assets
-│   │   ├── package.json
-│   │   ├── tsconfig.json
-│   │   ├── next.config.js
-│   │   ├── tailwind.config.ts
-│   │   └── .env.example
-│   └── api/                 # API routes (integrated in web/app/api)
-├── packages/
-│   ├── contracts/           # Shared TypeScript contracts (Zod schemas)
-│   │   ├── src/
-│   │   │   ├── api/         # API contracts
-│   │   │   ├── agent/       # Agent engine contracts
-│   │   │   ├── execution/   # Execution engine contracts
-│   │   │   ├── inference/   # Inference engine contracts
-│   │   │   ├── model/       # Model engine contracts
-│   │   │   ├── provider/    # Provider adapter contracts
-│   │   │   ├── runtime/     # Native runtime contracts
-│   │   │   ├── registry/    # Model/Package registry contracts
-│   │   │   ├── context/     # Context engine contracts
-│   │   │   ├── memory/      # Memory engine contracts
-│   │   │   ├── tool/        # Tool engine contracts
-│   │   │   ├── workflow/    # Workflow engine contracts
-│   │   │   ├── plugin/      # Plugin engine contracts
-│   │   │   ├── skill/       # Skill engine contracts
-│   │   │   ├── mcp/         # MCP adapter contracts
-│   │   │   ├── hook/        # Hook engine contracts
-│   │   │   ├── rule/        # Rule engine contracts
-│   │   │   ├── storage/     # Storage provider contracts
-│   │   │   ├── compute/     # Compute provider contracts
-│   │   │   └── recovery/    # Recovery engine contracts
-│   │   └── package.json
-│   ├── ui/                  # Shared UI components
-│   │   ├── src/components/
-│   │   └── package.json
-│   └── config/              # Shared configuration (ESLint, Prettier, TSConfig)
-├── infrastructure/
-│   ├── cloudflare/          # Cloudflare Workers/Pages config
-│   ├── docker/              # Docker files for local/production
-│   └── github-actions/      # CI/CD workflows
-├── docs/
-│   ├── ARCHITECTURE.md
-│   ├── API_CONTRACTS.md
-│   ├── DEPLOYMENT.md
-│   └── DEVELOPMENT_GUIDE.md
-├── .github/
-│   └── workflows/
-├── .gitignore
-├── .env.example
-├── package.json             # Root workspace (pnpm/turbo)
-├── pnpm-workspace.yaml
-├── turbo.json
-├── tsconfig.base.json
-├── README.md
-├── PROJECT_STATUS.md
-├── ROADMAP.md
-├── REPOSITORIES.md
-├── COPYRIGHT.md
-├── THIRD_PARTY_NOTICES.md
-├── DEPENDENCIES.md
-├── MODEL_LICENSES.md
-└── LICENSE_POLICY.md
-```
+</div>
 
----
+# Quick start guides
 
-## 📋 Contratos Principais
+🚀 [Install](https://wasmedge.org/docs/start/install) WasmEdge \
+👷🏻‍♂️ [Build](https://wasmedge.org/docs/category/build-wasmedge-from-source) and [contribute to](https://wasmedge.org/docs/contribute/) WasmEdge \
+⌨️ [Run](https://wasmedge.org/docs/category/running-with-wasmedge) a standalone Wasm program or a [JavaScript program](https://wasmedge.org/docs/category/develop-wasm-apps-in-javascript) from CLI or [Docker](https://wasmedge.org/docs/start/getting-started/quick_start_docker) \
+🔌 Embed a Wasm function in your [Go](https://wasmedge.org/docs/category/go-sdk-for-embedding-wasmedge), [Rust](https://wasmedge.org/docs/category/rust-sdk-for-embedding-wasmedge), or [C](https://wasmedge.org/docs/category/c-sdk-for-embedding-wasmedge) app \
+🛠 Manage and orchestrate Wasm runtimes using [Kubernetes](https://wasmedge.org/docs/category/deploy-wasmedge-apps-in-kubernetes), [data streaming frameworks](https://wasmedge.org/docs/embed/use-case/yomo), and [blockchains](https://medium.com/ethereum-on-steroids/running-ethereum-smart-contracts-in-a-substrate-blockchain-56fbc27fc95a) \
+📚 **[Check out our official documentation](https://wasmedge.org/docs/)**
 
-### API Endpoints (v1)
+# Introduction
 
-| Método | Endpoint | Descrição |
-|--------|----------|-----------|
-| GET | `/api/health` | Health check básico |
-| GET | `/api/status` | Status detalhado do sistema |
-| GET | `/v1/models` | Listar modelos disponíveis |
-| POST | `/v1/chat/completions` | Chat completion (streaming) |
-| POST | `/v1/embeddings` | Gerar embeddings |
-| GET | `/v1/agents` | Listar agentes |
-| POST | `/v1/agents/execute` | Executar agente |
-| GET | `/v1/tools` | Listar ferramentas |
-| POST | `/v1/tools/execute` | Executar ferramenta |
-| GET | `/v1/providers` | Listar providers |
-| GET | `/v1/plugins` | Listar plugins |
-| GET | `/v1/skills` | Listar skills |
-| GET | `/v1/mcp` | Listar servidores MCP |
+The WasmEdge Runtime provides a well-defined execution sandbox for its contained WebAssembly bytecode program. The runtime offers isolation and protection for operating system resources (e.g., file system, sockets, environment variables, processes) and memory space. The most important use case for WasmEdge is to safely execute user-defined or community-contributed code as plug-ins in a software product (e.g., SaaS, software-defined vehicles, edge nodes, or even blockchain nodes). It enables third-party developers, vendors, suppliers, and community members to extend and customize the software product. **[Learn more here](https://wasmedge.org/docs/contribute/users)**
 
-### Internal Contracts (packages/contracts)
+## Performance
 
-- **AgentEngine**: `plan()`, `execute()`, `observe()`, `reflect()`
-- **ExecutionEngine**: `runCommand()`, `readFile()`, `writeFile()`, `editFile()`
-- **InferenceEngine**: `complete()`, `stream()`, `embed()`, `cancel()`
-- **ModelEngine**: `load()`, `unload()`, `list()`, `getInfo()`
-- **ModelProvider**: `fetchModels()`, `resolveModel()`, `validateLicense()`
-- **NativeRuntime**: `init()`, `loadModel()`, `infer()`, `unload()`
-- **ModelRegistry**: `register()`, `resolve()`, `verifyChecksum()`, `getManifest()`
-- **PackageRegistry**: `cache()`, `resolve()`, `verify()`, `buildOffline()`
-- **ContextEngine**: `build()`, `compress()`, `retrieve()`, `summarize()`
-- **MemoryEngine**: `store()`, `recall()`, `search()`, `consolidate()`
-- **ToolEngine**: `register()`, `execute()`, `validate()`, `list()`
-- **WorkflowEngine**: `define()`, `execute()`, `pause()`, `resume()`
-- **PluginEngine**: `load()`, `unload()`, `registerHook()`, `executeHook()`
-- **SkillEngine**: `load()`, `execute()`, `validate()`
-- **McpEngine**: `connect()`, `listTools()`, `callTool()`, `disconnect()`
-- **HookEngine**: `register()`, `trigger()`, `unregister()`
-- **RuleEngine**: `evaluate()`, `register()`, `list()`
-- **StorageProvider**: `read()`, `write()`, `delete()`, `list()`
-- **ComputeProvider**: `allocate()`, `deallocate()`, `execute()`, `status()`
-- **RecoveryEngine**: `backup()`, `restore()`, `verify()`, `schedule()`
+* [A Lightweight Design for High-performance Serverless Computing](https://arxiv.org/abs/2010.07115), published on IEEE Software, Jan 2021. [https://arxiv.org/abs/2010.07115](https://arxiv.org/abs/2010.07115)
+* [Performance Analysis for Arm vs. x86 CPUs in the Cloud](https://www.infoq.com/articles/arm-vs-x86-cloud-performance/), published on infoQ.com, Jan 2021. [https://www.infoq.com/articles/arm-vs-x86-cloud-performance/](https://www.infoq.com/articles/arm-vs-x86-cloud-performance/)
 
----
+## Features
 
-## 🚀 Quick Start
+WasmEdge can run standard WebAssembly bytecode programs compiled from C/C++, Rust, Swift, AssemblyScript, or Kotlin source code. It [runs JavaScript](https://wasmedge.org/docs/category/develop-wasm-apps-in-javascript), including 3rd party ES6, CJS, and NPM modules, in a secure, fast, lightweight, portable, and containerized sandbox. It also supports mixing of those languages (e.g., to [use Rust to implement a JavaScript API](https://wasmedge.org/docs/develop/javascript/rust)), the [Fetch](https://wasmedge.org/docs/develop/javascript/networking#fetch-client) API, and [Server-side Rendering (SSR)](https://wasmedge.org/docs/develop/javascript/ssr) functions on edge servers.
 
-### Pré-requisitos
+WasmEdge supports [all standard WebAssembly features and many proposed extensions](https://wasmedge.org/docs/start/wasmedge/extensions/proposals). It also supports a number of extensions tailored for cloud-native and edge computing uses (e.g., the [WasmEdge network sockets](https://wasmedge.org/docs/category/socket-networking),[Postgres and MySQL-based database driver](https://wasmedge.org/docs/category/database-drivers), and the [WasmEdge AI extension](https://wasmedge.org/docs/category/ai-inference)).
 
-- Node.js 20+
-- pnpm 9+
-- Git
+ **Learn more about [technical highlights](https://wasmedge.org/docs/start/wasmedge/features) of WasmEdge.**
 
-### Instalação
+## Integrations and management
 
-```bash
-# Clone
-git clone https://github.com/alfredo1995/ai-hub-mirror-wasmedge.git
-cd ai-hub-mirror-wasmedge
+WasmEdge and its contained wasm program can be started from the [CLI](https://wasmedge.org/docs/category/running-with-wasmedge) as a new process, or from an existing process. If started from an existing process (e.g., from a running [Go](https://wasmedge.org/docs/category/go-sdk-for-embedding-wasmedge) or [Rust](https://wasmedge.org/docs/category/rust-sdk-for-embedding-wasmedge) program), WasmEdge will simply run inside the process as a function. Currently, WasmEdge is not yet thread-safe. In order to use WasmEdge in your own application or cloud-native frameworks, please refer to the guides below.
 
-# Install dependencies
-pnpm install
+* [Embed WasmEdge into a host application](https://wasmedge.org/docs/embed/overview)
+* [Orchestrate and manage WasmEdge instances using container tools](https://wasmedge.org/docs/category/deploy-wasmedge-apps-in-kubernetes)
+* [Run a WasmEdge app as a Dapr microservice](https://wasmedge.org/docs/develop/rust/dapr)
 
-# Build all packages
-pnpm build
+# Community
 
-# Development
-pnpm dev
+## Contributing
 
-# Production build
-pnpm build:prod
-```
+We welcome contributions from the community! Please check out our:
+- [Contributing Guide](./docs/CONTRIBUTING.md) for how to get started
+- [Governance documentation](./docs/GOVERNANCE.md) for project decision-making processes
+- [Code of Conduct](./docs/CODE_OF_CONDUCT.md) for community standards
 
-### Variáveis de Ambiente
+Want to become a maintainer? See our [Contributor Ladder](./docs/CONTRIBUTOR_LADDER.md).
 
-```bash
-cp apps/web/.env.example apps/web/.env.local
-# Edite apps/web/.env.local com suas configurações
-```
+## Roadmap
 
----
+Check out our [project roadmap](https://github.com/WasmEdge/WasmEdge/blob/master/docs/ROADMAP.md) to see the upcoming features and plans for WasmEdge.
 
-## 🧪 Testes
+## Contact
 
-```bash
-# Unit tests
-pnpm test
+If you have any questions, feel free to open a GitHub issue on a related project or to join the following channels:
 
-# Integration tests
-pnpm test:integration
+* Mailing list: Send an email to [WasmEdge@googlegroups.com](https://groups.google.com/g/wasmedge/)
+* Discord: Join the [WasmEdge Discord server](https://discord.gg/h4KDyB8XTt)!
+* Slack: Join the #WasmEdge channel on the [CNCF Slack](https://slack.cncf.io/)
+* X (formerly Twitter): Follow @realwasmedge on [X](https://x.com/realwasmedge)
 
-# E2E tests
-pnpm test:e2e
+## Adopters
 
-# Type checking
-pnpm typecheck
+Check out our [list of Adopters](https://wasmedge.org/docs/contribute/users/) who are using WasmEdge in their projects.
 
-# Linting
-pnpm lint
-```
+## Community Meeting
 
----
+We host a monthly community meeting to showcase new features, demo new use cases, and a Q&A part. Everyone is welcome!
 
-## 📦 Deploy
+Time: The first Tuesday of each month at 11PM Hong Kong Time/ 7AM PST.
 
-### Cloudflare Pages (Camada de Controle)
+[Public meeting agenda/notes](https://docs.google.com/document/d/1iFlVl7R97Lze4RDykzElJGDjjWYDlkI8Rhf8g4dQ5Rk/edit#) | [Zoom link](https://us06web.zoom.us/j/82221747919?pwd=3MORhaxDk15rACk7mNDvyz9KtaEbWy.1)
 
-```bash
-# Build
-pnpm build:cloudflare
+# License
 
-# Deploy
-pnpm deploy:cloudflare
-```
-
-### Docker (Camada Computacional)
-
-```bash
-docker build -t ai-hub-mirror-wasmedge-runtime ./infrastructure/docker
-docker run -d -p 8080:8080 ai-hub-mirror-wasmedge-runtime
-```
-
----
-
-## 📁 Estrutura de Diretórios Inicial
-
-```
-ai-hub-mirror-wasmedge/
-├── apps/web/src/
-│   ├── app/
-│   │   ├── (auth)/
-│   │   │   ├── login/
-│   │   │   └── register/
-│   │   ├── (dashboard)/
-│   │   │   ├── chat/
-│   │   │   ├── history/
-│   │   │   ├── agents/
-│   │   │   ├── models/
-│   │   │   ├── providers/
-│   │   │   ├── tools/
-│   │   │   ├── plugins/
-│   │   │   ├── skills/
-│   │   │   ├── mcp/
-│   │   │   ├── hooks/
-│   │   │   ├── rules/
-│   │   │   ├── infrastructure/
-│   │   │   ├── system-status/
-│   │   │   └── settings/
-│   │   ├── api/
-│   │   │   ├── health/
-│   │   │   ├── status/
-│   │   │   └── v1/
-│   │   │       ├── models/
-│   │   │       ├── chat/
-│   │   │       ├── embeddings/
-│   │   │       ├── agents/
-│   │   │       ├── tools/
-│   │   │       ├── providers/
-│   │   │       ├── plugins/
-│   │   │       ├── skills/
-│   │   │       └── mcp/
-│   │   ├── layout.tsx
-│   │   ├── page.tsx
-│   │   └── globals.css
-│   ├── components/
-│   │   ├── ui/
-│   │   ├── chat/
-│   │   ├── sidebar/
-│   │   ├── layout/
-│   │   └── forms/
-│   ├── lib/
-│   │   ├── api/
-│   │   ├── auth/
-│   │   ├── hooks/
-│   │   ├── contexts/
-│   │   └── utils/
-│   └── types/
-├── packages/contracts/src/
-│   └── (contracts conforme listado acima)
-└── packages/ui/src/components/
-```
-
----
-
-## 🔗 Repositórios Relacionados
-
-| Repositório | Responsabilidade |
-|-------------|------------------|
-| [ai-hub-mirror-wasmedge-core](https://github.com/alfredo1995/ai-hub-mirror-wasmedge-core) | Motor próprio do agente |
-| [ai-hub-mirror-wasmedge-runtime](https://github.com/alfredo1995/ai-hub-mirror-wasmedge-runtime) | Runtime nativo e inferência |
-| [ai-hub-mirror-wasmedge-models](https://github.com/alfredo1995/ai-hub-mirror-wasmedge-models) | Registro e gerenciamento de modelos |
-| [ai-hub-mirror-wasmedge-vendor](https://github.com/alfredo1995/ai-hub-mirror-wasmedge-vendor) | Dependências externas arquivadas |
-| [ai-hub-mirror-wasmedge-tools](https://github.com/alfredo1995/ai-hub-mirror-wasmedge-tools) | Ferramentas de execução |
-| [ai-hub-mirror-wasmedge-extensions](https://github.com/alfredo1995/ai-hub-mirror-wasmedge-extensions) | Plugins, Skills, MCP, Hooks, Rules, Agents |
-| [ai-hub-mirror-wasmedge-sdk](https://github.com/alfredo1995/ai-hub-mirror-wasmedge-sdk) | SDK e contratos públicos |
-| [ai-hub-mirror-wasmedge-infrastructure](https://github.com/alfredo1995/ai-hub-mirror-wasmedge-infrastructure) | Infraestrutura e deploy |
-| [ai-hub-mirror-wasmedge-recovery](https://github.com/alfredo1995/ai-hub-mirror-wasmedge-recovery) | Backups e recuperação operacional |
-| [ai-hub-mirror-wasmedge-packages](https://github.com/alfredo1995/ai-hub-mirror-wasmedge-packages) | Registro de pacotes e dependências |
-| [ai-hub-mirror-wasmedge-survival-tests](https://github.com/alfredo1995/ai-hub-mirror-wasmedge-survival-tests) | Testes de independência tecnológica |
-
----
-
-## 📄 Licenciamento
-
-Código original: **Proprietário** — Todos os direitos reservados.
-
-Componentes de terceiros: Ver [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) e [DEPENDENCIES.md](DEPENDENCIES.md).
-
----
-
-## 📊 Status do Projeto
-
-Ver [PROJECT_STATUS.md](PROJECT_STATUS.md) para o estado atual de implementação.
-
----
-
-## 🗺️ Roadmap
-
-Ver [ROADMAP.md](ROADMAP.md) para o cronograma oficial das etapas 00-06.
+[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2FWasmEdge%2FWasmEdge.svg?type=large)](https://app.fossa.com/projects/git%2Bgithub.com%2FWasmEdge%2FWasmEdge?ref=badge_large)
